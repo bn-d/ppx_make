@@ -1,4 +1,4 @@
-(lang dune 2.7)
+(lang dune 3.18)
 (name ppx_make)
 (version "0.4.0")
 
@@ -12,6 +12,7 @@
 
 (package
  (name ppx_make)
+ (maintenance_intent "(latest)")
  (synopsis "[@@deriving make]")
  (description "[@@deriving] plugin to generate make functions")
  (depends
