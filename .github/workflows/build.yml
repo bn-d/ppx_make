@@ -17,8 +17,8 @@ jobs:
         os:
           - ubuntu-latest
         ocaml-compiler:
-          - 4.04.x
           - 4.14.2
+          - 5.3
 
     runs-on: ${{ matrix.os }}
 
@@ -45,6 +45,9 @@ jobs:
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
           PULL_REQUEST_NUMBER: ${{ github.event.number }}
+          # ppx runs inside dune's build dir; use an absolute path so the
+          # *.coverage files are not discarded
+          BISECT_FILE: ${{ github.workspace }}/bisect
         run: |
           opam exec -- dune runtest --instrument-with bisect_ppx --force
           opam exec -- bisect-ppx-report summary
