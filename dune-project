@@ -16,6 +16,7 @@
  (synopsis "[@@deriving make]")
  (description "[@@deriving] plugin to generate make functions")
  (depends
+  (ocaml (>= 4.08))
   (ppxlib (>= 0.10.0))
   (ounit2 :with-test)
   (ppx_show :with-test)
